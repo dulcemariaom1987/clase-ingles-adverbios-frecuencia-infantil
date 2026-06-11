@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 How Often? — Adverbios de Frecuencia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* ━━━━━━━ DESIGN TOKENS ━━━━━━━ */
+:root {
+  --sun:     #FF6B35;
+  --lime:    #C8F535;
+  --sky:     #00C2FF;
+  --violet:  #7B2FBE;
+  --rose:    #FF3CAC;
+  --white:   #FFFFFF;
+  --ink:     #1A0533;
+  --card:    #FFFFFF;
+  --soft:    #F7F3FF;
+  --muted:   #6B7280;
+
+  /* adverb palette */
+  --always:   #06D6A0;
+  --usually:  #4CC9F0;
+  --often:    #FFD166;
+  --sometimes:#FF9E00;
+  --rarely:   #FF6B6B;
+  --never:    #9B72CF;
+  --everyday: #00C2FF;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family:'Nunito',sans-serif;
+  background: linear-gradient(160deg,#1A0533 0%,#2D1260 40%,#0D3B6E 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ━━━━━━━ FLOATING ORBS ━━━━━━━ */
+#orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(60px);
+  animation:orbFloat var(--dur,12s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);
+  opacity:.18;
+}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0);}
+  33%{transform:translate(30px,-40px);}
+  66%{transform:translate(-20px,25px);}
+}
+
+/* ━━━━━━━ PAGE WRAPPER ━━━━━━━ */
+.page{
+  position:relative;z-index:1;
+  max-width:980px;margin:0 auto;
+  padding:18px 14px 80px;
+}
+
+/* ━━━━━━━ HERO ━━━━━━━ */
+.hero{
+  background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.04) 100%);
+  border:1.5px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(12px);
+  border-radius:32px;
+  padding:34px 24px 28px;
+  text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.4);
+  margin-bottom:22px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    rgba(255,107,53,.07) 0%,
+    rgba(200,245,53,.07) 25%,
+    rgba(0,194,255,.07) 50%,
+    rgba(255,60,172,.07) 75%,
+    rgba(255,107,53,.07) 100%);
+  background-size:300% 100%;
+  animation:heroSheen 8s linear infinite;
+}
+@keyframes heroSheen{0%{background-position:0%}100%{background-position:300%}}
+
+.hero-mascot{font-size:72px;display:block;animation:mascotBounce 2.5s ease-in-out infinite;margin-bottom:6px;position:relative;z-index:1;}
+@keyframes mascotBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-14px) rotate(3deg);}}
+
+.hero h1{
+  font-family:'Righteous',cursive;
+  font-size:clamp(24px,5.5vw,52px);
+  color:var(--lime);
+  text-shadow:0 0 40px rgba(200,245,53,.5);
+  line-height:1.1;margin-bottom:6px;
+  position:relative;z-index:1;
+}
+.hero-sub{
+  color:rgba(255,255,255,.75);font-size:14px;font-weight:700;
+  background:rgba(255,255,255,.08);border-radius:20px;
+  display:inline-block;padding:5px 18px;margin-top:5px;
+  position:relative;z-index:1;
+}
+
+/* frequency meter in hero */
+.freq-meter{
+  display:flex;align-items:center;gap:6px;
+  justify-content:center;margin:18px 0 6px;
+  flex-wrap:wrap;position:relative;z-index:1;
+}
+.freq-pip{
+  height:32px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:11px;color:var(--ink);
+  cursor:pointer;transition:all .25s;
+  padding:0 10px;white-space:nowrap;
+  animation:pipPop .5s ease backwards;
+}
+@keyframes pipPop{from{transform:scale(0) rotate(-10deg);}to{transform:scale(1) rotate(0);}}
+.freq-pip:hover{transform:scale(1.12) translateY(-3px);}
+
+.timer-row{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-top:16px;flex-wrap:wrap;position:relative;z-index:1;
+}
+.timer-box{
+  font-family:'Righteous',cursive;font-size:24px;
+  color:var(--lime);background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(200,245,53,.3);
+  border-radius:14px;padding:6px 18px;min-width:82px;text-align:center;
+}
+.btn-t{
+  background:var(--lime);color:var(--ink);
+  border:none;border-radius:12px;
+  padding:8px 18px;font-weight:900;font-size:13px;
+  cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;
+}
+.btn-t:hover{transform:scale(1.06);}
+
+/* pills nav */
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px;position:relative;z-index:1;}
+.p-pill{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.35);font-size:13px;font-weight:800;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.p-pill.active{background:var(--lime);border-color:var(--lime);color:var(--ink);transform:scale(1.2);}
+.p-pill.done{background:var(--always);border-color:var(--always);color:var(--ink);}
+
+/* ━━━━━━━ SECTION CARD ━━━━━━━ */
+.scard{
+  background:var(--card);
+  border-radius:28px;
+  padding:26px 22px;
+  box-shadow:0 14px 50px rgba(0,0,0,.25);
+  margin-bottom:22px;
+  display:none;
+  animation:slideUp .45s cubic-bezier(.22,1,.36,1);
+}
+.scard.active{display:block;}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(32px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ━━━━━━━ BADGE ━━━━━━━ */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:20px;padding:5px 14px;
+  font-weight:800;font-size:11px;color:white;
+  text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;
+}
+.b-lesson{background:linear-gradient(135deg,var(--sky),#4361EE);}
+.b-game{background:linear-gradient(135deg,var(--sun),var(--rose));}
+.b-practice{background:linear-gradient(135deg,var(--always),#118AB2);}
+
+.stitle{
+  font-family:'Righteous',cursive;
+  font-size:clamp(20px,4vw,30px);
+  color:var(--ink);margin-bottom:6px;
+}
+.sintro{color:#374151;font-size:15px;line-height:1.68;margin-bottom:18px;}
+
+/* ━━━━━━━ ADVERB SHOWCASE CARDS ━━━━━━━ */
+.adv-spectrum{
+  display:flex;flex-direction:column;gap:10px;margin:16px 0;
+}
+.adv-row{
+  display:flex;align-items:center;gap:14px;
+  border-radius:18px;padding:14px 18px;
+  cursor:pointer;transition:all .25s;
+  border:2px solid transparent;
+}
+.adv-row:hover{transform:translateX(6px);border-color:rgba(0,0,0,.1);}
+.adv-bar-wrap{flex:1;height:18px;background:#F0F0F0;border-radius:10px;overflow:hidden;}
+.adv-bar{height:100%;border-radius:10px;transition:width 1s ease;}
+.adv-word{
+  font-family:'Righteous',cursive;
+  font-size:22px;min-width:130px;
+}
+.adv-pct{font-size:12px;font-weight:800;min-width:36px;text-align:right;opacity:.6;}
+.adv-es{font-size:13px;font-weight:700;color:var(--muted);min-width:140px;}
+.snd-btn{
+  background:rgba(0,0,0,.07);border:none;border-radius:50%;
+  width:34px;height:34px;font-size:16px;cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.snd-btn:hover{background:rgba(0,0,0,.15);transform:scale(1.15);}
+
+/* colors per adverb */
+.c-always   {background:linear-gradient(135deg,#D1FAE5,#A7F3D0);}
+.c-usually  {background:linear-gradient(135deg,#E0F2FE,#BAE6FD);}
+.c-often    {background:linear-gradient(135deg,#FEF9C3,#FEF08A);}
+.c-sometimes{background:linear-gradient(135deg,#FFEDD5,#FED7AA);}
+.c-rarely   {background:linear-gradient(135deg,#FEE2E2,#FECACA);}
+.c-never    {background:linear-gradient(135deg,#EDE9FE,#DDD6FE);}
+.c-everyday {background:linear-gradient(135deg,#E0F2FE,#7DD3FC);}
+
+/* ━━━━━━━ PHRASE CARDS ━━━━━━━ */
+.phrase-card{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  border-radius:16px;padding:14px 18px;margin:9px 0;
+  cursor:pointer;transition:transform .2s;
+  border-left:5px solid;
+}
+.phrase-card:hover{transform:translateX(5px);}
+.phrase-en{font-family:'Righteous',cursive;font-size:19px;flex:1;min-width:180px;}
+.phrase-es{font-size:14px;font-weight:700;color:#4B5563;flex:1;}
+
+/* ━━━━━━━ HINT BOX ━━━━━━━ */
+.hint{
+  background:#FFFBEB;border:2px solid #FCD34D;
+  border-radius:12px;padding:12px 16px;
+  font-size:14px;color:#92400E;font-weight:700;margin:10px 0;
+  line-height:1.6;
+}
+.divider{height:2px;background:linear-gradient(90deg,transparent,#E5E7EB,transparent);border-radius:2px;margin:18px 0;}
+
+/* ━━━━━━━ BUTTONS ━━━━━━━ */
+.btn{
+  border:none;border-radius:14px;padding:11px 26px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;
+  cursor:pointer;transition:all .22s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.18);}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:linear-gradient(135deg,var(--violet),#4361EE);color:white;}
+.btn-success{background:linear-gradient(135deg,var(--always),#118AB2);color:white;}
+.btn-orange{background:linear-gradient(135deg,var(--sun),var(--rose));color:white;}
+.btn-next{
+  background:linear-gradient(135deg,var(--lime),#A8E600);
+  color:var(--ink);font-size:15px;padding:14px 30px;
+  border-radius:18px;width:100%;justify-content:center;margin-top:18px;
+  box-shadow:0 6px 22px rgba(200,245,53,.3);font-weight:900;
+}
+
+/* ━━━━━━━ SCORE BAR ━━━━━━━ */
+.score-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#F9FAFB;border-radius:14px;padding:10px 16px;
+  margin-bottom:14px;font-weight:800;font-size:14px;color:#374151;
+}
+.score-val{
+  font-family:'Righteous',cursive;font-size:28px;
+  background:linear-gradient(135deg,var(--sun),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ━━━━━━━ MATCHING ━━━━━━━ */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.m-item{
+  background:#F3F4F6;border:3px solid #E5E7EB;
+  border-radius:14px;padding:12px 14px;
+  font-weight:700;font-size:14px;cursor:pointer;
+  transition:all .2s;text-align:center;user-select:none;
+}
+.m-item:hover{background:#EDE9FE;border-color:#7C3AED;}
+.m-item.sel{background:#DDD6FE;border-color:#7C3AED;transform:scale(1.04);}
+.m-item.ok{background:#D1FAE5;border-color:#10B981;color:#065F46;pointer-events:none;}
+.m-item.no{background:#FEE2E2;border-color:#EF4444;animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0);}30%{transform:translateX(-5px);}70%{transform:translateX(5px);}}
+
+/* ━━━━━━━ MC QUESTIONS ━━━━━━━ */
+.mc-card{
+  background:#F8F7FF;border-radius:16px;padding:16px 18px;
+  margin:12px 0;border-left:5px solid var(--violet);
+}
+.mc-q{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:10px;line-height:1.5;}
+.mc-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.mc-opt{
+  background:white;border:2px solid #E5E7EB;
+  border-radius:12px;padding:8px 16px;
+  font-weight:700;font-size:14px;cursor:pointer;
+  transition:all .2s;color:var(--ink);
+}
+.mc-opt:hover{border-color:var(--sky);background:#E0F2FE;}
+.mc-opt.ok{background:#D1FAE5;border-color:#10B981;color:#065F46;}
+.mc-opt.no{background:#FEE2E2;border-color:#EF4444;color:#991B1B;}
+.mc-opt.locked{pointer-events:none;opacity:.7;}
+
+/* ━━━━━━━ FILL BLANKS ━━━━━━━ */
+.sent-row{
+  background:#F9FAFB;border-radius:14px;padding:12px 16px;
+  margin:9px 0;font-size:15px;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:2.2;
+}
+.b-inp{
+  border:3px solid #D1D5DB;border-radius:10px;
+  padding:4px 10px;font-size:14px;font-family:'Nunito',sans-serif;
+  font-weight:700;width:130px;text-align:center;outline:none;transition:all .2s;
+  background:white;
+}
+.b-inp:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(123,47,190,.15);}
+.b-inp.ok{border-color:#10B981;background:#D1FAE5;color:#065F46;}
+.b-inp.no{border-color:#EF4444;background:#FEE2E2;color:#991B1B;}
+
+/* ━━━━━━━ WORD BANK ━━━━━━━ */
+.word-bank{
+  display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;
+  background:#FFFBEB;border-radius:14px;padding:12px 14px;
+  border:2px dashed #FCD34D;
+}
+.wchip{
+  background:white;border:2px solid #E5E7EB;
+  border-radius:20px;padding:5px 14px;
+  font-weight:700;font-size:13px;cursor:pointer;
+  transition:all .2s;color:var(--ink);
+}
+.wchip:hover{background:#EDE9FE;border-color:#7C3AED;transform:translateY(-2px);}
+
+/* ━━━━━━━ SORT GAME ━━━━━━━ */
+.sort-zone{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:12px;margin:14px 0;
+}
+.sort-bucket{
+  border-radius:18px;padding:14px 12px;min-height:120px;
+  border:2px dashed rgba(0,0,0,.15);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.sort-bucket-label{
+  font-family:'Righteous',cursive;font-size:16px;
+  font-weight:700;text-align:center;margin-bottom:4px;
+}
+.sort-bucket-pct{font-size:11px;font-weight:800;opacity:.6;margin-top:-4px;}
+.sort-card{
+  background:white;border-radius:12px;padding:8px 14px;
+  font-weight:800;font-size:14px;cursor:grab;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  transition:all .2s;width:100%;text-align:center;
+  border:2px solid #E5E7EB;
+  user-select:none;
+}
+.sort-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.18);transform:scale(1.04);}
+.sort-card.dragging{opacity:.5;cursor:grabbing;}
+.sort-card.placed-ok{border-color:#10B981;background:#D1FAE5;color:#065F46;}
+.sort-card.placed-no{border-color:#EF4444;background:#FEE2E2;color:#991B1B;}
+
+/* sortable pool */
+.sort-pool{
+  display:flex;flex-wrap:wrap;gap:8px;
+  background:#F3F4F6;border-radius:16px;padding:14px;
+  min-height:60px;margin:14px 0;
+  border:2px dashed #D1D5DB;
+}
+
+/* ━━━━━━━ STORY GAME ━━━━━━━ */
+.story-panel{
+  background:linear-gradient(135deg,#F0F9FF,#E0F2FE);
+  border-radius:18px;padding:18px 20px;margin:12px 0;
+  border-left:5px solid var(--sky);
+}
+.story-scene{font-size:48px;text-align:center;margin:8px 0;animation:scenePop .4s ease;}
+@keyframes scenePop{from{transform:scale(0)rotate(-20deg);}to{transform:scale(1)rotate(0);}}
+.story-text{font-size:16px;font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:12px;}
+.story-choices{display:flex;gap:10px;flex-wrap:wrap;}
+.s-choice{
+  background:white;border:2px solid #E5E7EB;
+  border-radius:14px;padding:10px 18px;
+  font-weight:700;font-size:14px;cursor:pointer;
+  transition:all .2s;
+}
+.s-choice:hover{border-color:var(--sun);background:#FFF7ED;transform:translateY(-2px);}
+
+/* ━━━━━━━ WRITING ━━━━━━━ */
+.write-card{
+  background:linear-gradient(135deg,#F8F7FF,#EDE9FE);
+  border-radius:16px;padding:16px 18px;margin:12px 0;
+  border-left:5px solid var(--violet);
+}
+.write-q{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.5;}
+input.wi, textarea.wta{
+  width:100%;border:3px solid #D1D5DB;border-radius:12px;
+  padding:10px 14px;font-size:14px;font-family:'Nunito',sans-serif;
+  font-weight:700;outline:none;transition:border-color .2s;background:white;
+}
+input.wi:focus, textarea.wta:focus{border-color:var(--violet);}
+textarea.wta{min-height:80px;resize:vertical;}
+
+/* ━━━━━━━ RESULT MSG ━━━━━━━ */
+.res-ok{background:#D1FAE5;color:#065F46;border-radius:14px;padding:14px;font-size:19px;font-weight:800;text-align:center;margin:10px 0;}
+.res-err{background:#FEE2E2;color:#991B1B;border-radius:14px;padding:14px;font-size:19px;font-weight:800;text-align:center;margin:10px 0;}
+
+/* ━━━━━━━ TOAST ━━━━━━━ */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:white;border-radius:20px;padding:12px 22px;
+  box-shadow:0 10px 40px rgba(0,0,0,.22);z-index:2000;
+  font-weight:800;font-size:15px;
+  display:flex;align-items:center;gap:9px;
+  opacity:0;transition:opacity .3s;pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;}
+.toast.ok{border-left:5px solid #10B981;}
+.toast.err{border-left:5px solid #EF4444;}
+
+/* ━━━━━━━ CONFETTI ━━━━━━━ */
+.cf{position:fixed;z-index:999;pointer-events:none;animation:cfFall 2.5s linear forwards;}
+@keyframes cfFall{0%{opacity:1;transform:translateY(0)rotate(0);}100%{opacity:0;transform:translateY(105vh)rotate(720deg);}}
+
+/* ━━━━━━━ END ━━━━━━━ */
+.trophy-big{font-size:86px;display:block;animation:tD 1.8s ease-in-out infinite;margin-bottom:6px;}
+@keyframes tD{0%,100%{transform:rotate(-8deg)scale(1);}50%{transform:rotate(8deg)scale(1.12);}}
+.final-box{
+  background:linear-gradient(135deg,#1A0533,#2D1260);
+  border-radius:22px;padding:22px;color:white;margin:16px 0;
+  border:1.5px solid rgba(200,245,53,.25);
+}
+.final-num{font-family:'Righteous',cursive;font-size:58px;color:var(--lime);}
+
+/* ━━━━━━━ RESPONSIVE ━━━━━━━ */
+@media(max-width:600px){
+  .match-grid{grid-template-columns:1fr;}
+  .sort-zone{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- orbs -->
+<div id="orbs"></div>
+
+<div class="page">
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<div class="hero">
+  <span class="hero-mascot">🦊</span>
+  <h1>How Often Do You...?</h1>
+  <div class="hero-sub">📅 Adverbios de Frecuencia en Inglés &nbsp;•&nbsp; 👧👦 9–10 años &nbsp;•&nbsp; 🎮 ¡Jugamos y aprendemos!</div>
+
+  <div class="freq-meter" id="freqMeter"></div>
+
+  <div class="timer-row">
+    <span style="color:rgba(255,255,255,.7);font-weight:700;font-size:14px;">⏱️ Tiempo:</span>
+    <span class="timer-box" id="classTimer">60:00</span>
+    <button class="btn-t" onclick="toggleTimer()" id="timerBtn">▶ Iniciar</button>
+  </div>
+  <div class="pills" id="pillsNav"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 1 — INTRODUCCIÓN
+═══════════════════════════════════════ -->
+<div class="scard active" id="sec1">
+  <span class="badge b-lesson">📚 Lección 1 de 9</span>
+  <h2 class="stitle">👋 ¡Hola! ¿Qué son los Adverbios de Frecuencia?</h2>
+  <p class="sintro">
+    Los <strong>adverbios de frecuencia</strong> nos dicen <em>¿con qué frecuencia hacemos algo?</em>, 
+    es decir, ¿cuántas veces? ¿siempre? ¿nunca? ¿a veces?<br><br>
+    En inglés usamos estas palabras para decir con qué frecuencia hacemos actividades. 
+    ¡Son como el <strong>termómetro de la frecuencia</strong>! 🌡️ Mira:
+  </p>
+
+  <div class="adv-spectrum" id="advSpectrum"></div>
+
+  <div class="hint">
+    🎯 <strong>¡Truco para recordar el orden!</strong><br>
+    Imagina un termómetro: <strong>Always</strong> está arriba (100% del tiempo) 
+    y <strong>Never</strong> está abajo (0%). ¡Los demás están en el medio!
+  </div>
+
+  <button class="btn btn-next" onclick="goTo(2)">¡Entendí qué son! Siguiente ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 2 — CÓMO USARLOS
+═══════════════════════════════════════ -->
+<div class="scard" id="sec2">
+  <span class="badge b-lesson">📚 Lección 2 de 9</span>
+  <h2 class="stitle">📐 ¿Dónde va el Adverbio en la Frase?</h2>
+  <p class="sintro">
+    ¡Muy importante! El adverbio de frecuencia va <strong>antes del verbo principal</strong>, 
+    pero <strong>después del verbo "to be" (is/am/are)</strong>.<br>
+    ¡Haz clic en cada ejemplo para escucharlo! 🔊
+  </p>
+
+  <div class="hint">
+    📌 <strong>Regla 1:</strong> Sujeto + <span style="color:#7B2FBE;font-style:italic;">adverbio</span> + verbo<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;→ I <strong>always</strong> eat breakfast. (Yo siempre desayuno)<br><br>
+    📌 <strong>Regla 2:</strong> Sujeto + to be + <span style="color:#7B2FBE;font-style:italic;">adverbio</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;→ She <strong>is never</strong> late. (Ella nunca llega tarde)
+  </div>
+
+  <div class="divider"></div>
+  <h3 style="font-family:'Righteous',cursive;font-size:18px;color:var(--ink);margin-bottom:10px;">🗣️ Ejemplos — ¡clic para escuchar!</h3>
+
+  <div id="phrasesContainer"></div>
+
+  <div class="divider"></div>
+  <h3 style="font-family:'Righteous',cursive;font-size:18px;color:var(--ink);margin:14px 0 10px;">❓ How often...? (¿Con qué frecuencia...?)</h3>
+  <p class="sintro" style="margin-bottom:10px;">
+    Para <strong>preguntar</strong> la frecuencia usamos <em>"How often...?"</em>
+  </p>
+  <div class="phrase-card c-everyday" style="border-left-color:var(--sky);" onclick="say('How often do you brush your teeth')">
+    <span class="phrase-en" style="color:#0369A1;">How often do you brush your teeth?</span>
+    <span class="phrase-es">¿Con qué frecuencia te cepillas los dientes?</span>
+    <button class="snd-btn" onclick="ev(event);say('How often do you brush your teeth')">🔊</button>
+  </div>
+  <div class="phrase-card c-always" style="border-left-color:var(--always);" onclick="say('I always brush my teeth')">
+    <span class="phrase-en" style="color:#065F46;">I always brush my teeth!</span>
+    <span class="phrase-es">¡Yo siempre me cepillo los dientes!</span>
+    <button class="snd-btn" onclick="ev(event);say('I always brush my teeth')">🔊</button>
+  </div>
+
+  <button class="btn btn-next" onclick="goTo(3)">¡Entendí la regla! Siguiente ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 3 — "EVERY DAY" + expresiones
+═══════════════════════════════════════ -->
+<div class="scard" id="sec3">
+  <span class="badge b-lesson">📚 Lección 3 de 9</span>
+  <h2 class="stitle">📆 "Every Day" y otras expresiones de tiempo</h2>
+  <p class="sintro">
+    Además de los adverbios, hay <strong>frases de tiempo</strong> que usamos para decir cuándo. 
+    Estas frases van al <strong>final</strong> de la oración. ¡Escúchalas! 🔊
+  </p>
+
+  <div id="everyCards"></div>
+
+  <div class="hint">
+    💡 <strong>¡Diferencia importante!</strong><br>
+    "Every day" va al <strong>FINAL</strong>: I eat pizza <strong>every day</strong>.<br>
+    "Always" va <strong>ANTES del verbo</strong>: I <strong>always</strong> eat pizza.
+  </div>
+
+  <div class="divider"></div>
+  <h3 style="font-family:'Righteous',cursive;font-size:18px;color:var(--ink);margin-bottom:10px;">🌟 Más ejemplos completos:</h3>
+  <div id="extraPhrases"></div>
+
+  <button class="btn btn-next" onclick="goTo(4)">¡Listo! Al primer juego 🎮 ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JUEGO 1 — MEMORAMA
+═══════════════════════════════════════ -->
+<div class="scard" id="sec4">
+  <span class="badge b-game">🎮 Juego 1 de 5</span>
+  <h2 class="stitle">🃏 ¡Memorama de Frecuencias!</h2>
+  <p class="sintro">
+    Une cada adverbio en inglés con su significado en español. 
+    ¡Haz clic en uno de cada lado para emparejarlos! ✅
+  </p>
+  <div class="score-bar">
+    <span>⭐ Pares:</span><span class="score-val" id="mScore">0</span><span>/ 7</span>
+    <span style="margin-left:auto;">🔄 Intentos: <span id="mTries">0</span></span>
+  </div>
+  <div class="match-grid">
+    <div class="match-col" id="mLeft"></div>
+    <div class="match-col" id="mRight"></div>
+  </div>
+  <div id="mRes"></div>
+  <button class="btn btn-orange" onclick="initMatch()" style="margin-top:10px;">🔄 Reiniciar</button>
+  <button class="btn btn-next" id="mNext" style="display:none;" onclick="goTo(5)">¡Siguiente juego! ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JUEGO 2 — ORDENA LA FRASE
+═══════════════════════════════════════ -->
+<div class="scard" id="sec5">
+  <span class="badge b-game">🎮 Juego 2 de 5</span>
+  <h2 class="stitle">🔀 ¡Ordena la Frase!</h2>
+  <p class="sintro">
+    Las palabras están revueltas. ¡Haz clic en las palabras en el orden correcto 
+    para formar la frase! La primera palabra ya está dada. 🧩
+  </p>
+  <div class="score-bar">
+    <span>✅ Correctas:</span><span class="score-val" id="orderScore">0</span><span>/ 6</span>
+  </div>
+  <div id="orderContainer"></div>
+  <div id="orderRes" style="margin-top:10px;"></div>
+  <button class="btn btn-next" id="orderNext" style="display:none;" onclick="goTo(6)">¡Siguiente juego! ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JUEGO 3 — CLASIFICA LOS ADVERBIOS
+═══════════════════════════════════════ -->
+<div class="scard" id="sec6">
+  <span class="badge b-game">🎮 Juego 3 de 5</span>
+  <h2 class="stitle">🗂️ ¡Clasifica las Oraciones!</h2>
+  <p class="sintro">
+    Lee cada oración y decide a qué <strong>categoría de frecuencia</strong> pertenece. 
+    ¡Arrastra o haz clic para clasificarla! 🎯
+  </p>
+  <div class="hint">
+    💡 Haz clic en una oración del banco y luego en la categoría donde crees que va.
+  </div>
+  <div class="sort-pool" id="sortPool"></div>
+  <div class="sort-zone" id="sortZone"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+    <button class="btn btn-success" onclick="checkSort()">✅ ¡Revisar!</button>
+    <button class="btn btn-orange" onclick="initSort()">🔄 Reiniciar</button>
+  </div>
+  <div id="sortRes" style="margin-top:10px;"></div>
+  <button class="btn btn-next" id="sortNext" style="display:none;" onclick="goTo(7)">¡Siguiente juego! ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JUEGO 4 — SELECCIÓN MÚLTIPLE
+═══════════════════════════════════════ -->
+<div class="scard" id="sec7">
+  <span class="badge b-game">🎮 Juego 4 de 5</span>
+  <h2 class="stitle">🔍 ¡Elige la Respuesta Correcta!</h2>
+  <p class="sintro">
+    Lee cada pregunta y elige la opción correcta. 
+    ¡Escucha las opciones para practicar la pronunciación! 🎧
+  </p>
+  <div class="score-bar">
+    <span>✅ Buenas:</span><span class="score-val" id="mcScore">0</span>
+    <span>/ 8 &nbsp; ❌ Malas: </span><span class="score-val" id="mcBad" style="background:linear-gradient(135deg,#EF4444,#DC2626);">0</span>
+  </div>
+  <div id="mcContainer"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+    <button class="btn btn-success" onclick="checkMC()">✅ ¡Revisar todo!</button>
+    <button class="btn btn-orange" onclick="initMC()">🔄 Reiniciar</button>
+  </div>
+  <div id="mcRes" style="margin-top:10px;"></div>
+  <button class="btn btn-next" id="mcNext" style="display:none;" onclick="goTo(8)">¡Siguiente juego! ➡️</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JUEGO 5 — CUENTO INTERACTIVO
+═══════════════════════════════════════ -->
+<div class="scard" id="sec8">
+  <span class="badge b-game">🎮 Juego 5 de 5</span>
+  <h2 class="stitle">📖 ¡La Rutina de Luna la Zorra!</h2>
+  <p class="sintro">
+    Luna la zorra 🦊 te cuenta su rutina. En cada parte debes 
+    <strong>completar la oración eligiendo el adverbio correcto</strong>. 
+    ¡Si aciertas, la historia avanza! 🌟
+  </p>
+  <div id="storyContainer"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 9 — PRÁCTICA ESCRITA
+═══════════════════════════════════════ -->
+<div class="scard" id="sec9">
+  <span class="badge b-practice">✍️ Práctica Final</span>
+  <h2 class="stitle">✍️ ¡Escribe tus Propias Oraciones!</h2>
+  <p class="sintro">
+    ¡Ya casi terminas! Ahora escribe tú mismo oraciones usando los adverbios de frecuencia. 
+    Lee cada instrucción y escribe en la cajita. 💪
+  </p>
+
+  <div class="write-card">
+    <div class="write-q">1. 🦷 Escribe en inglés: "Yo siempre me cepillo los dientes."</div>
+    <input class="wi" id="w1" placeholder="Escribe tu oración en inglés aquí..." autocomplete="off">
+    <div style="font-size:12px;color:#9CA3AF;font-weight:600;margin-top:4px;">💡 Pista: I ______ brush my teeth.</div>
+  </div>
+
+  <div class="write-card">
+    <div class="write-q">2. 🍕 Escribe en inglés: "Ella nunca come pizza."</div>
+    <input class="wi" id="w2" placeholder="Escribe tu oración en inglés aquí..." autocomplete="off">
+    <div style="font-size:12px;color:#9CA3AF;font-weight:600;margin-top:4px;">💡 Pista: She ______ eats pizza.</div>
+  </div>
+
+  <div class="write-card">
+    <div class="write-q">3. 📺 Escribe en inglés: "Nosotros a veces vemos televisión."</div>
+    <input class="wi" id="w3" placeholder="Escribe tu oración en inglés aquí..." autocomplete="off">
+    <div style="font-size:12px;color:#9CA3AF;font-weight:600;margin-top:4px;">💡 Pista: We ______ watch TV.</div>
+  </div>
+
+  <div class="write-card">
+    <div class="write-q">4. 🏃 Escribe en inglés: "Él usualmente corre todos los días."</div>
+    <input class="wi" id="w4" placeholder="Escribe tu oración en inglés aquí..." autocomplete="off">
+    <div style="font-size:12px;color:#9CA3AF;font-weight:600;margin-top:4px;">💡 Pista: He ______ runs every day.</div>
+  </div>
+
+  <div class="write-card">
+    <div class="write-q">5. ❓ Escribe en inglés la pregunta: "¿Con qué frecuencia juegas fútbol?"</div>
+    <input class="wi" id="w5" placeholder="Escribe la pregunta en inglés aquí..." autocomplete="off">
+    <div style="font-size:12px;color:#9CA3AF;font-weight:600;margin-top:4px;">💡 Pista: How ______ do you play soccer?</div>
+  </div>
+
+  <div class="write-card" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0);border-left-color:#10B981;">
+    <div class="write-q">6. 📓 ¡Desafío creativo! Escribe <strong>3 oraciones</strong> sobre tu propia rutina diaria usando 3 adverbios diferentes. ¡Hazlo en inglés!</div>
+    <textarea class="wta" id="w6" placeholder="Escribe tus 3 oraciones aquí...&#10;Ejemplo: I always wake up at 7..."></textarea>
+  </div>
+
+  <div class="write-card" style="background:linear-gradient(135deg,#FEF9C3,#FEF08A);border-left-color:#F59E0B;">
+    <div class="write-q">7. 🦊 Imagina la rutina de tu personaje favorito. Escribe 2 oraciones con "How often" preguntando sobre su rutina.</div>
+    <textarea class="wta" id="w7" placeholder="Escribe tus preguntas aquí...&#10;Ejemplo: How often does SpiderMan...?"></textarea>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+    <button class="btn btn-primary" onclick="saveW()">💾 Guardar respuestas</button>
+    <button class="btn btn-orange" onclick="clearW()">🗑️ Borrar todo</button>
+  </div>
+  <div id="wMsg" style="margin-top:10px;"></div>
+  <button class="btn btn-next" onclick="goTo(10)">Ver mi resultado final 🏆</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA FINAL
+═══════════════════════════════════════ -->
+<div class="scard" id="sec10">
+  <div style="text-align:center;padding:14px 0;">
+    <span class="trophy-big">🏆</span>
+    <h2 class="stitle" style="font-size:30px;text-align:center;">¡FELICIDADES, CAMPEÓN/A!</h2>
+    <p style="font-size:16px;color:#374151;line-height:1.75;margin:10px 0 18px;">
+      ¡Completaste la clase sobre adverbios de frecuencia! 🎉<br>
+      Ahora sabes decir con qué frecuencia haces las cosas en inglés.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;text-align:left;">
+      <div style="background:#D1FAE5;border-radius:12px;padding:12px 16px;font-weight:700;color:#065F46;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('always')" style="cursor:pointer;">🔊</span> <strong>Always</strong> → Siempre (100%) — I <em>always</em> eat breakfast.
+      </div>
+      <div style="background:#E0F2FE;border-radius:12px;padding:12px 16px;font-weight:700;color:#0C4A6E;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('usually')" style="cursor:pointer;">🔊</span> <strong>Usually</strong> → Usualmente (75%) — She <em>usually</em> walks to school.
+      </div>
+      <div style="background:#FEF9C3;border-radius:12px;padding:12px 16px;font-weight:700;color:#78350F;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('often')" style="cursor:pointer;">🔊</span> <strong>Often</strong> → A menudo (50%) — We <em>often</em> play soccer.
+      </div>
+      <div style="background:#FFEDD5;border-radius:12px;padding:12px 16px;font-weight:700;color:#9A3412;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('sometimes')" style="cursor:pointer;">🔊</span> <strong>Sometimes</strong> → A veces (25%) — He <em>sometimes</em> reads books.
+      </div>
+      <div style="background:#FEE2E2;border-radius:12px;padding:12px 16px;font-weight:700;color:#991B1B;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('rarely')" style="cursor:pointer;">🔊</span> <strong>Rarely</strong> → Rara vez (10%) — I <em>rarely</em> eat fast food.
+      </div>
+      <div style="background:#EDE9FE;border-radius:12px;padding:12px 16px;font-weight:700;color:#4C1D95;display:flex;align-items:center;gap:10px;">
+        <span onclick="say('never')" style="cursor:pointer;">🔊</span> <strong>Never</strong> → Nunca (0%) — They <em>never</em> skip class.
+      </div>
+    </div>
+
+    <div class="final-box">
+      <div style="font-family:'Righteous',cursive;font-size:17px;margin-bottom:6px;">⭐ Puntaje total de hoy:</div>
+      <div class="final-num" id="finalN">--</div>
+      <div style="font-size:14px;opacity:.75;margin-top:4px;" id="finalMsg">¡Completa los juegos para ver tu puntaje!</div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;">
+      <button class="btn btn-primary" onclick="goTo(1)">🔄 ¡Repetir la clase!</button>
+      <button class="btn btn-orange" onclick="bigConf()">🎊 ¡Celebrar!</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- .page -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GLOBALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let cur = 1;
+const NSEC = 10;
+let scores = {match:0, order:0, sort:0, mc:0, story:0};
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ORBS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function(){
+  const ob = document.getElementById('orbs');
+  const cols = ['#FF6B35','#C8F535','#00C2FF','#7B2FBE','#FF3CAC','#FFD166'];
+  const sizes = [300,250,350,200,280];
+  for(let i=0;i<6;i++){
+    const d=document.createElement('div'); d.className='orb';
+    const s=sizes[i%sizes.length];
+    d.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%cols.length]};top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${10+i*2}s;--delay:${-i*2}s;`;
+    ob.appendChild(d);
+  }
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SPEECH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function say(t){
+  if(!window.speechSynthesis) return;
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US'; u.rate=0.82; u.pitch=1.05;
+  const vs=window.speechSynthesis.getVoices();
+  const v=vs.find(x=>x.lang==='en-US')||vs.find(x=>x.lang.startsWith('en'));
+  if(v) u.voice=v;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+function ev(e){ e.stopPropagation(); }
+if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=()=>{};
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TIMER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let tVal=3600, tRun=false, tInt;
+function toggleTimer(){
+  tRun=!tRun;
+  document.getElementById('timerBtn').textContent=tRun?'⏸ Pausar':'▶ Continuar';
+  if(tRun) tInt=setInterval(()=>{
+    if(tVal<=0){clearInterval(tInt);return;}
+    tVal--;
+    const m=String(Math.floor(tVal/60)).padStart(2,'0');
+    const s=String(tVal%60).padStart(2,'0');
+    document.getElementById('classTimer').textContent=m+':'+s;
+  },1000);
+  else clearInterval(tInt);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PILLS + NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const icons=['📚','📐','📆','🃏','🔀','🗂️','🔍','📖','✍️','🏆'];
+function buildPills(){
+  const w=document.getElementById('pillsNav'); w.innerHTML='';
+  for(let i=1;i<=NSEC;i++){
+    const p=document.createElement('button');
+    p.className='p-pill'+(i===cur?' active':i<cur?' done':'');
+    p.textContent=icons[i-1]; p.title='Sección '+i;
+    p.onclick=(()=>{const n=i;return()=>goTo(n);})();
+    w.appendChild(p);
+  }
+}
+function goTo(n){
+  document.getElementById('sec'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('sec'+n).classList.add('active');
+  document.getElementById('sec'+n).scrollIntoView({behavior:'smooth',block:'start'});
+  buildPills();
+  if(n===4) initMatch();
+  if(n===5) initOrder();
+  if(n===6) initSort();
+  if(n===7) initMC();
+  if(n===8) initStory();
+  if(n===10) showFinal();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FREQUENCY METER (hero)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const advData=[
+  {word:'Always',   es:'Siempre',       pct:100, col:'#06D6A0', delay:'.0s'},
+  {word:'Usually',  es:'Usualmente',    pct:75,  col:'#4CC9F0', delay:'.1s'},
+  {word:'Often',    es:'A menudo',      pct:50,  col:'#FFD166', delay:'.2s'},
+  {word:'Sometimes',es:'A veces',       pct:30,  col:'#FF9E00', delay:'.3s'},
+  {word:'Rarely',   es:'Rara vez',      pct:10,  col:'#FF6B6B', delay:'.4s'},
+  {word:'Never',    es:'Nunca',         pct:0,   col:'#9B72CF', delay:'.5s'},
+  {word:'Every day',es:'Todos los días',pct:null, col:'#00C2FF', delay:'.6s'},
+];
+
+(function buildMeter(){
+  const m=document.getElementById('freqMeter');
+  advData.forEach(a=>{
+    const p=document.createElement('div'); p.className='freq-pip';
+    p.style.background=a.col; p.style.animationDelay=a.delay;
+    p.textContent=a.word;
+    p.onclick=()=>say(a.word);
+    m.appendChild(p);
+  });
+})();
+
+(function buildSpectrum(){
+  const sp=document.getElementById('advSpectrum');
+  advData.filter(a=>a.pct!==null).forEach(a=>{
+    const row=document.createElement('div');
+    row.className='adv-row c-'+a.word.toLowerCase().split(' ')[0];
+    row.innerHTML=`
+      <span class="adv-word" style="color:${a.col};">${a.word}</span>
+      <span class="adv-es">${a.es}</span>
+      <div class="adv-bar-wrap"><div class="adv-bar" style="background:${a.col};width:0%" data-pct="${a.pct}%"></div></div>
+      <span class="adv-pct">${a.pct}%</span>
+      <button class="snd-btn" onclick="ev(event);say('${a.word}')">🔊</button>`;
+    row.onclick=()=>say(a.word);
+    sp.appendChild(row);
+  });
+  // animate bars on view
+  setTimeout(()=>{
+    document.querySelectorAll('.adv-bar').forEach(b=>{
+      b.style.width=b.dataset.pct;
+    });
+  },400);
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PHRASES (sec2)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const phrasesData=[
+  {en:"I always eat breakfast.",          es:"Yo siempre desayuno.",              adv:"always",   col:'var(--always)',   bg:'c-always'},
+  {en:"She usually walks to school.",     es:"Ella usualmente camina al colegio.",adv:"usually",  col:'var(--usually)',  bg:'c-usually'},
+  {en:"We often play soccer.",            es:"Nosotros a menudo jugamos fútbol.", adv:"often",    col:'var(--often)',    bg:'c-often'},
+  {en:"He sometimes reads books.",        es:"Él a veces lee libros.",            adv:"sometimes",col:'var(--sometimes)',bg:'c-sometimes'},
+  {en:"They rarely eat fast food.",       es:"Ellos rara vez comen comida rápida.",adv:"rarely",  col:'var(--rarely)',   bg:'c-rarely'},
+  {en:"I never skip breakfast.",          es:"Yo nunca me salto el desayuno.",    adv:"never",    col:'var(--never)',    bg:'c-never'},
+  {en:"She is always happy.",             es:"Ella siempre está feliz.",          adv:"always",   col:'var(--always)',   bg:'c-always'},
+  {en:"He is never bored.",               es:"Él nunca está aburrido.",           adv:"never",    col:'var(--never)',    bg:'c-never'},
+];
+(function(){
+  const c=document.getElementById('phrasesContainer');
+  phrasesData.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='phrase-card '+p.bg;
+    d.style.borderLeftColor=p.col;
+    d.innerHTML=`<span class="phrase-en" style="color:${p.col};">${p.en}</span><span class="phrase-es">${p.es}</span><button class="snd-btn" onclick="ev(event);say('${p.en}')">🔊</button>`;
+    d.onclick=()=>say(p.en);
+    c.appendChild(d);
+  });
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EVERY CARDS (sec3)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const everyData=[
+  {en:'every day',    es:'todos los días',  icon:'📆'},
+  {en:'every morning',es:'todas las mañanas',icon:'🌅'},
+  {en:'every week',   es:'todas las semanas',icon:'📅'},
+  {en:'every Monday', es:'todos los lunes', icon:'🗓️'},
+  {en:'every night',  es:'todas las noches',icon:'🌙'},
+];
+(function(){
+  const c=document.getElementById('everyCards');
+  const g=document.createElement('div'); g.className='adv-spectrum';
+  everyData.forEach(e=>{
+    const r=document.createElement('div');
+    r.className='phrase-card c-everyday'; r.style.borderLeftColor='var(--sky)';
+    r.innerHTML=`<span style="font-size:28px;">${e.icon}</span><span class="phrase-en" style="color:#0369A1;">${e.en}</span><span class="phrase-es">${e.es}</span><button class="snd-btn" onclick="ev(event);say('${e.en}')">🔊</button>`;
+    r.onclick=()=>say(e.en);
+    g.appendChild(r);
+  });
+  c.appendChild(g);
+})();
+(function(){
+  const c=document.getElementById('extraPhrases');
+  const extras=[
+    {en:"I brush my teeth every morning.",   es:"Me cepillo los dientes todas las mañanas.", col:'var(--always)'},
+    {en:"She goes to school every day.",      es:"Ella va al colegio todos los días.",         col:'var(--sky)'},
+    {en:"We play video games every weekend.", es:"Nosotros jugamos videojuegos todos los fines de semana.", col:'var(--often)'},
+    {en:"He calls his grandma every Sunday.", es:"Él llama a su abuela todos los domingos.",  col:'var(--sometimes)'},
+  ];
+  extras.forEach(x=>{
+    const d=document.createElement('div');
+    d.className='phrase-card';
+    d.style=`background:${x.col}18;border-left:5px solid ${x.col};`;
+    d.innerHTML=`<span class="phrase-en" style="color:${x.col};font-size:17px;">${x.en}</span><span class="phrase-es">${x.es}</span><button class="snd-btn" onclick="ev(event);say('${x.en}')">🔊</button>`;
+    d.onclick=()=>say(x.en);
+    c.appendChild(d);
+  });
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GAME 1 — MATCHING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const matchPairs=[
+  {en:'Always',    es:'Siempre'},
+  {en:'Usually',   es:'Usualmente'},
+  {en:'Often',     es:'A menudo'},
+  {en:'Sometimes', es:'A veces'},
+  {en:'Rarely',    es:'Rara vez'},
+  {en:'Never',     es:'Nunca'},
+  {en:'Every day', es:'Todos los días'},
+];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+let mSel=null,mDone=0,mTr=0;
+function initMatch(){
+  mSel=null;mDone=0;mTr=0;
+  document.getElementById('mScore').textContent='0';
+  document.getElementById('mTries').textContent='0';
+  document.getElementById('mRes').innerHTML='';
+  document.getElementById('mNext').style.display='none';
+  const L=document.getElementById('mLeft'),R=document.getElementById('mRight');
+  L.innerHTML='';R.innerHTML='';
+  shuffle(matchPairs).forEach(p=>{
+    const d=document.createElement('div'); d.className='m-item';
+    d.dataset.k=p.en; d.dataset.s='L'; d.textContent=p.en;
+    d.onclick=function(){mClick(this);}; L.appendChild(d);
+  });
+  shuffle(matchPairs).forEach(p=>{
+    const d=document.createElement('div'); d.className='m-item';
+    d.dataset.k=p.en; d.dataset.s='R'; d.textContent=p.es;
+    d.onclick=function(){mClick(this);}; R.appendChild(d);
+  });
+}
+function mClick(el){
+  if(el.classList.contains('ok'))return;
+  if(mSel===el){el.classList.remove('sel');mSel=null;return;}
+  if(!mSel){el.classList.add('sel');mSel=el;return;}
+  mTr++;document.getElementById('mTries').textContent=mTr;
+  if(mSel.dataset.k===el.dataset.k&&mSel.dataset.s!==el.dataset.s){
+    [mSel,el].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.onclick=null;});
+    say(mSel.dataset.k); mDone++;
+    document.getElementById('mScore').textContent=mDone;
+    miniConf(); showToast('✅ ¡Correcto! '+mSel.dataset.k,'ok');
+    mSel=null;
+    if(mDone===matchPairs.length){
+      scores.match=Math.max(0,14-mTr+matchPairs.length);
+      document.getElementById('mRes').innerHTML='<div class="res-ok">🎉 ¡Completaste el memorama! ¡Excelente!</div>';
+      document.getElementById('mNext').style.display='flex';
+    }
+  } else {
+    [mSel,el].forEach(x=>{x.classList.add('no');});
+    showToast('❌ ¡Intenta de nuevo!','err');
+    const s=mSel,e2=el;
+    setTimeout(()=>{[s,e2].forEach(x=>x.classList.remove('no','sel'));},700);
+    mSel=null;
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GAME 2 — ORDER SENTENCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const orderSents=[
+  {words:['I','always','eat','breakfast','in the morning','.'],   hint:'Yo siempre desayuno en la mañana'},
+  {words:['She','never','watches','TV','at night','.'],           hint:'Ella nunca ve televisión en la noche'},
+  {words:['We','sometimes','play','soccer','on Sundays','.'],     hint:'Nosotros a veces jugamos fútbol los domingos'},
+  {words:['He','usually','rides','his bike','every day','.'],     hint:'Él usualmente anda en bicicleta todos los días'},
+  {words:['They','often','read','books','at school','.'],         hint:'Ellos a menudo leen libros en el colegio'},
+  {words:['My dog','rarely','barks','at night','.'],              hint:'Mi perro rara vez ladra en la noche'},
+];
+let orderScoreV=0;
+function initOrder(){
+  orderScoreV=0;
+  document.getElementById('orderScore').textContent='0';
+  document.getElementById('orderRes').innerHTML='';
+  document.getElementById('orderNext').style.display='none';
+  const c=document.getElementById('orderContainer'); c.innerHTML='';
+  orderSents.forEach((s,i)=>{
+    const shuffled=shuffle(s.words);
+    const div=document.createElement('div');
+    div.style='background:#F8F7FF;border-radius:16px;padding:16px;margin:12px 0;border-left:5px solid #7B2FBE;';
+    div.innerHTML=`
+      <div style="font-size:14px;font-weight:700;color:#6B7280;margin-bottom:8px;">${i+1}. 🇨🇱 ${s.hint}</div>
+      <div id="built_${i}" style="min-height:42px;background:#EDE9FE;border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;border:2px dashed #9B72CF;font-weight:700;font-size:15px;color:#4C1D95;"></div>
+      <div id="pool_${i}" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div id="check_${i}" style="margin-top:8px;font-weight:700;font-size:14px;"></div>`;
+    c.appendChild(div);
+    const pool=div.querySelector('#pool_'+i);
+    const built=div.querySelector('#built_'+i);
+    shuffled.forEach(w=>{
+      const chip=document.createElement('span');
+      chip.style='background:white;border:2px solid #D1D5DB;border-radius:20px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s;';
+      chip.textContent=w;
+      chip.onmouseenter=()=>{chip.style.background='#EDE9FE';chip.style.borderColor='#7C3AED';};
+      chip.onmouseleave=()=>{chip.style.background='white';chip.style.borderColor='#D1D5DB';};
+      chip.onclick=()=>{
+        built.appendChild(chip);
+        checkOrderAuto(i,s.words);
+      };
+      pool.appendChild(chip);
+    });
+    built.onclick=(e)=>{
+      if(e.target.tagName==='SPAN'){
+        pool.appendChild(e.target);
+        div.querySelector('#check_'+i).innerHTML='';
+      }
+    };
+  });
+}
+function checkOrderAuto(i,correct){
+  const built=document.getElementById('built_'+i);
+  const check=document.getElementById('check_'+i);
+  const words=[...built.querySelectorAll('span')].map(s=>s.textContent);
+  if(words.length===correct.length){
+    const ok=words.every((w,j)=>w===correct[j]);
+    if(ok){
+      check.innerHTML='<span style="color:#065F46;">✅ ¡Correcto!</span>';
+      built.style.background='#D1FAE5';built.style.borderColor='#10B981';
+      say(correct.join(' ').replace(/\s\./g,'.'));
+      orderScoreV++;
+      document.getElementById('orderScore').textContent=orderScoreV;
+      miniConf();
+      if(orderScoreV===orderSents.length){
+        scores.order=orderScoreV;
+        document.getElementById('orderRes').innerHTML='<div class="res-ok">🎉 ¡Increíble! ¡Todas correctas!</div>';
+        document.getElementById('orderNext').style.display='flex';
+      }
+    } else {
+      check.innerHTML='<span style="color:#991B1B;">❌ Revisa el orden e intenta de nuevo.</span>';
+    }
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GAME 3 — SORT / CLASSIFY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const sortData=[
+  {text:'I always wake up at 6 AM.',           adv:'always'},
+  {text:'She usually drinks orange juice.',     adv:'usually'},
+  {text:'We often watch movies.',               adv:'often'},
+  {text:'He sometimes eats ice cream.',         adv:'sometimes'},
+  {text:'They rarely go to the beach.',         adv:'rarely'},
+  {text:'I never eat spiders! 🕷️',            adv:'never'},
+  {text:'She always does her homework.',        adv:'always'},
+  {text:'We sometimes play video games.',       adv:'sometimes'},
+  {text:'He usually sleeps at 9 PM.',           adv:'usually'},
+  {text:'They never miss school.',              adv:'never'},
+];
+const buckets=[
+  {id:'always',  label:'Always',    es:'Siempre',    col:'#06D6A0'},
+  {id:'usually', label:'Usually',   es:'Usualmente', col:'#4CC9F0'},
+  {id:'often',   label:'Often',     es:'A menudo',   col:'#FFD166'},
+  {id:'sometimes',label:'Sometimes',es:'A veces',    col:'#FF9E00'},
+  {id:'rarely',  label:'Rarely',    es:'Rara vez',   col:'#FF6B6B'},
+  {id:'never',   label:'Never',     es:'Nunca',      col:'#9B72CF'},
+];
+let sortSel=null;
+function initSort(){
+  sortSel=null;
+  document.getElementById('sortRes').innerHTML='';
+  document.getElementById('sortNext').style.display='none';
+  const pool=document.getElementById('sortPool');
+  pool.innerHTML='';
+  shuffle(sortData).forEach(item=>{
+    const c=document.createElement('div'); c.className='sort-card';
+    c.dataset.adv=item.adv; c.textContent=item.text;
+    c.onclick=()=>{
+      document.querySelectorAll('.sort-card').forEach(x=>x.style.boxShadow='');
+      document.querySelectorAll('.sort-bucket').forEach(x=>x.style.border='2px dashed rgba(0,0,0,.15)');
+      if(sortSel===c){sortSel=null;return;}
+      sortSel=c; c.style.boxShadow='0 0 0 3px #7B2FBE';
+      showToast('🎯 Ahora haz clic en una categoría','ok');
+    };
+    pool.appendChild(c);
+  });
+  const zone=document.getElementById('sortZone');
+  zone.innerHTML='';
+  buckets.forEach(b=>{
+    const bk=document.createElement('div'); bk.className='sort-bucket';
+    bk.style.background=b.col+'15';
+    bk.innerHTML=`<div class="sort-bucket-label" style="color:${b.col};">${b.label}</div><div style="font-size:12px;font-weight:700;color:#6B7280;">${b.es}</div>`;
+    bk.dataset.bid=b.id;
+    bk.onclick=()=>{
+      if(!sortSel)return;
+      sortSel.style.boxShadow='';
+      bk.appendChild(sortSel);
+      sortSel.onclick=()=>{
+        pool.appendChild(sortSel);
+        sortSel.style.boxShadow='';
+        sortSel.onclick=function(){ // re-add select
+          document.querySelectorAll('.sort-card').forEach(x=>x.style.boxShadow='');
+          if(sortSel===sortSel){sortSel=null;return;}
+          sortSel=this; this.style.boxShadow='0 0 0 3px #7B2FBE';
+        };
+        sortSel=null;
+      };
+      sortSel=null;
+    };
+    zone.appendChild(bk);
+  });
+}
+function checkSort(){
+  let ok=0;
+  document.querySelectorAll('.sort-bucket').forEach(bk=>{
+    bk.querySelectorAll('.sort-card').forEach(card=>{
+      card.classList.remove('placed-ok','placed-no');
+      if(card.dataset.adv===bk.dataset.bid){ card.classList.add('placed-ok'); ok++; }
+      else card.classList.add('placed-no');
+    });
+  });
+  scores.sort=ok;
+  const total=sortData.length;
+  const msg=ok===total?`<div class="res-ok">🎉 ¡Perfecto! ${ok}/${total} correctas. ¡Eres experto!</div>`:
+    `<div class="res-err">📝 ${ok}/${total} correctas. ¡Las rojas están en la categoría equivocada!</div>`;
+  document.getElementById('sortRes').innerHTML=msg;
+  if(ok>=total-2){ document.getElementById('sortNext').style.display='flex'; if(ok>0) miniConf(); }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GAME 4 — MULTIPLE CHOICE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const mcData=[
+  {q:'¿Cómo se dice "Ella SIEMPRE come verduras"?',
+   opts:["She sometimes eats vegetables.","She always eats vegetables.","She never eats vegetables.","She rarely eats vegetables."],correct:1},
+  {q:'¿Dónde va el adverbio de frecuencia? → I ___ play tennis.',
+   opts:["I play always tennis.","I tennis always play.","I always play tennis.","Always I play tennis."],correct:2},
+  {q:'¿Qué frase significa "Yo NUNCA duermo tarde"?',
+   opts:["I always sleep late.","I usually sleep late.","I sometimes sleep late.","I never sleep late."],correct:3},
+  {q:'¿Cómo preguntamos "¿Con qué frecuencia...?"',
+   opts:["How many...?","How often...?","How much...?","How long...?"],correct:1},
+  {q:'"He ___ late. He always arrives on time." → ¿Qué adverbio falta?',
+   opts:["always is","is always","often is","is never"],correct:3},
+  {q:'¿Cuál frase es CORRECTA?',
+   opts:["I eat never pizza.","Never I eat pizza.","I never eat pizza.","I eat pizza never."],correct:2},
+  {q:'"We ___ go to the beach every summer." → La traducción es "Usualmente vamos..."',
+   opts:["never","rarely","always","usually"],correct:3},
+  {q:'¿Cuál expresa el 50% de frecuencia?',
+   opts:["Always","Never","Often","Rarely"],correct:2},
+];
+let mcAns={};
+function initMC(){
+  mcAns={};
+  document.getElementById('mcScore').textContent='0';
+  document.getElementById('mcBad').textContent='0';
+  document.getElementById('mcRes').innerHTML='';
+  document.getElementById('mcNext').style.display='none';
+  const c=document.getElementById('mcContainer'); c.innerHTML='';
+  mcData.forEach((q,i)=>{
+    const div=document.createElement('div'); div.className='mc-card';
+    const optsHtml=q.opts.map((o,j)=>`<button class="mc-opt" onclick="mcPick(${i},${j},this);say('${o.replace(/'/g,"\\'")}');">${o}</button>`).join('');
+    div.innerHTML=`<div class="mc-q">${i+1}. ${q.q}</div><div class="mc-opts">${optsHtml}</div>`;
+    c.appendChild(div);
+  });
+}
+function mcPick(qi,oi,btn){
+  const opts=btn.closest('.mc-opts').querySelectorAll('.mc-opt');
+  opts.forEach(b=>{b.style.borderColor='';b.style.background='';});
+  btn.style.borderColor='#7B2FBE'; btn.style.background='#EDE9FE';
+  mcAns[qi]=oi;
+}
+function checkMC(){
+  let ok=0,bad=0;
+  mcData.forEach((q,i)=>{
+    const opts=document.querySelectorAll(`#mcContainer .mc-card:nth-child(${i+1}) .mc-opt`);
+    opts.forEach((btn,j)=>{
+      btn.classList.add('locked'); btn.style.borderColor=''; btn.style.background='';
+      if(j===q.correct) btn.classList.add('ok');
+      else if(mcAns[i]===j&&j!==q.correct) btn.classList.add('no');
+    });
+    if(mcAns[i]===q.correct) ok++; else bad++;
+  });
+  scores.mc=ok;
+  document.getElementById('mcScore').textContent=ok;
+  document.getElementById('mcBad').textContent=bad;
+  const msg=ok>=7?`<div class="res-ok">⭐ ¡Brillante! ${ok}/${mcData.length} correctas!</div>`:
+    `<div class="res-err">📝 ${ok}/${mcData.length} correctas. ¡Revisa las rojas y sigue!</div>`;
+  document.getElementById('mcRes').innerHTML=msg;
+  if(ok>=6){ document.getElementById('mcNext').style.display='flex'; miniConf(); }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GAME 5 — STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const story=[
+  {scene:'🦊☀️',
+   text:'¡Buenos días! Soy Luna la Zorra. Cada mañana me despierto temprano. ¿Qué palabra significa que hago algo el 100% del tiempo?',
+   choices:['always','sometimes','never','rarely'],
+   correct:0,
+   audio:'I always wake up early.',
+   ok:'¡Exacto! I <strong>always</strong> wake up early. ¡Luna es muy madrugadora! 🌅'},
+  {scene:'🦊🥣',
+   text:'Después del despertar, ¡desayuno! La mayoría de días como avena. Pero los sábados... ¡a veces como pancakes! 🥞 ¿Qué adverbio usaría para los sábados?',
+   choices:['never','always','sometimes','usually'],
+   correct:2,
+   audio:'I sometimes eat pancakes on Saturdays.',
+   ok:'¡Perfecto! I <strong>sometimes</strong> eat pancakes on Saturdays. ¡Qué delicia! 🥞'},
+  {scene:'🦊🏃',
+   text:'Usualmente corro en el parque todas las mañanas, casi todos los días. ¿Qué adverbio describes eso? (~75% del tiempo)',
+   choices:['often','usually','rarely','never'],
+   correct:1,
+   audio:'I usually run in the park.',
+   ok:'¡Genial! I <strong>usually</strong> run in the park. ¡Luna es muy atlética! 🏃'},
+  {scene:'🦊📚',
+   text:'¿Leo libros? Sí, con bastante frecuencia, pero no todos los días. ¿Qué adverbio usarías? (~50% del tiempo)',
+   choices:['always','rarely','often','never'],
+   correct:2,
+   audio:'I often read books.',
+   ok:'¡Excelente! I <strong>often</strong> read books. ¡Luna ama aprender! 📖'},
+  {scene:'🦊🍕',
+   text:'La comida chatarra... 🍔 Luna come muy poca comida chatarra. Casi nunca la come. ¿Qué adverbio usarías? (~10%)',
+   choices:['always','sometimes','rarely','usually'],
+   correct:2,
+   audio:'I rarely eat junk food.',
+   ok:'¡Correcto! I <strong>rarely</strong> eat junk food. ¡Luna cuida su salud! 💪'},
+  {scene:'🦊🌙',
+   text:'Por las noches, Luna NUNCA duerme tarde. Siempre en cama a las 9 PM. ¿Cuál adverbio expresa el 0%?',
+   choices:['sometimes','often','usually','never'],
+   correct:3,
+   audio:'I never sleep late.',
+   ok:'¡Fantástico! I <strong>never</strong> sleep late. ¡Luna tiene una rutina perfecta! 🌟'},
+];
+let storyStep=0, storyScore=0;
+function initStory(){storyStep=0;storyScore=0;renderStory();}
+function renderStory(){
+  if(storyStep>=story.length){
+    scores.story=storyScore;
+    document.getElementById('storyContainer').innerHTML=`
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:64px;animation:mascotBounce 1.5s infinite;">🦊🎉</div>
+        <div style="font-family:'Righteous',cursive;font-size:26px;color:var(--ink);margin:10px 0;">¡Terminaste la historia!</div>
+        <div style="font-size:16px;color:#374151;margin-bottom:16px;">Aciertos: ${storyScore}/${story.length} ⭐</div>
+        <button class="btn btn-success" onclick="initStory()">🔄 Jugar de nuevo</button>
+        <button class="btn btn-next" onclick="goTo(9)" style="margin-top:12px;">Siguiente actividad ➡️</button>
+      </div>`;
+    return;
+  }
+  const s=story[storyStep];
+  document.getElementById('storyContainer').innerHTML=`
+    <div class="story-panel">
+      <div class="story-scene">${s.scene}</div>
+      <div class="story-text">${s.text}</div>
+      <div style="background:#F0F9FF;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#0369A1;margin-bottom:12px;">
+        📊 Pregunta ${storyStep+1} de ${story.length} &nbsp;|&nbsp; ⭐ Aciertos: ${storyScore}
+      </div>
+      <div class="story-choices" id="stChoices"></div>
+    </div>
+    <div id="stFeedback"></div>`;
+  s.choices.forEach((ch,j)=>{
+    const btn=document.createElement('button'); btn.className='s-choice';
+    btn.textContent=ch;
+    btn.onclick=()=>{
+      say(s.audio);
+      const fb=document.getElementById('stFeedback');
+      document.querySelectorAll('.s-choice').forEach(b=>b.disabled=true);
+      if(j===s.correct){
+        storyScore++;
+        fb.innerHTML=`<div class="res-ok">✅ ${s.ok}</div>`;
+        miniConf();
+        setTimeout(()=>{storyStep++;renderStory();},2000);
+      } else {
+        fb.innerHTML=`<div class="res-err">❌ ¡Casi! La respuesta correcta era "<strong>${s.choices[s.correct]}</strong>". ¡Sigue intentando!</div>`;
+        setTimeout(()=>{
+          document.querySelectorAll('.s-choice').forEach(b=>b.disabled=false);
+          fb.innerHTML='';
+        },1800);
+      }
+    };
+    document.getElementById('stChoices').appendChild(btn);
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   WRITING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function saveW(){
+  const ids=['w1','w2','w3','w4','w5','w6','w7'];
+  const n=ids.filter(id=>(document.getElementById(id).value||'').trim()!=='').length;
+  const m=document.getElementById('wMsg');
+  if(n===0){m.innerHTML='<div class="res-err">✏️ ¡Escribe al menos una respuesta!</div>';return;}
+  m.innerHTML=`<div class="res-ok">💾 ¡Guardado! Completaste ${n}/7 ejercicios. ¡Súper!</div>`;
+  if(n>=4) miniConf();
+}
+function clearW(){
+  ['w1','w2','w3','w4','w5','w6','w7'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('wMsg').innerHTML='';
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function showFinal(){
+  const tot=scores.match+scores.order+scores.sort+scores.mc+scores.story;
+  document.getElementById('finalN').textContent=tot+' ⭐';
+  document.getElementById('finalMsg').textContent=tot>=35?'🏆 ¡INCREÍBLE! ¡Eres un maestro de los adverbios!':tot>=20?'🌟 ¡Muy bien! ¡Sigue practicando!':'💪 ¡Buen intento! ¡La práctica lo hace!';
+  bigConf();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOAST + CONFETTI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+type+' show';
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+function miniConf(){
+  const cols=['#FF6B35','#C8F535','#00C2FF','#7B2FBE','#FF3CAC','#FFD166'];
+  for(let i=0;i<14;i++){
+    const d=document.createElement('div'); d.className='cf';
+    const s=8+Math.random()*8;
+    d.style.cssText=`left:${15+Math.random()*70}%;top:-12px;width:${s}px;height:${s}px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.4+Math.random()*1.2}s;animation-delay:${Math.random()*.25}s;`;
+    document.body.appendChild(d); setTimeout(()=>d.remove(),3000);
+  }
+}
+function bigConf(){
+  const cols=['#FF6B35','#C8F535','#00C2FF','#7B2FBE','#FF3CAC','#FFD166','#FFFFFF'];
+  for(let i=0;i<55;i++){
+    setTimeout(()=>{
+      const d=document.createElement('div'); d.className='cf';
+      const s=7+Math.random()*10;
+      d.style.cssText=`left:${Math.random()*100}%;top:-12px;width:${s}px;height:${s}px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.8+Math.random()*2}s;`;
+      document.body.appendChild(d); setTimeout(()=>d.remove(),4500);
+    },i*50);
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+window.addEventListener('load',()=>{
+  buildPills();
+  if(window.speechSynthesis) window.speechSynthesis.getVoices();
+});
+</script>
+</body>
+</html>
